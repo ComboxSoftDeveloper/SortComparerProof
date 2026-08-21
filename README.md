@@ -119,22 +119,20 @@ dotnet run -c Release -f net10.0 -- warmup         прогрев под диз�
 ## Что где лежит
 
 ```
-SortComparerProof/
-    SortComparerProof.csproj     net8.0;net9.0;net10.0 (+net11.0 при SDK 11)
-    SortComparerProof.slnx
-    Program.cs                   точка входа и отчёты
-    BenchmarkConfig.cs           четыре рантайма одним прогоном
-    Subjects.cs                  все измеряемые методы
-    all.bat                      весь прогон
-    README.md
-    Comparers/                   компараторы и элемент без IComparable
-    Benchmarks/                  три класса замеров
-    Diagnostics/                 отчёты вне BenchmarkDotNet
-    Results/
-        Comp_1  Intel Core i9-10900KF 3.70GHz, 10 ядер, Windows 10 22H2
-        Comp_2  AMD Ryzen 9 5950X 3.39GHz, 16 ядер, Windows 10 1809
-        Comp_3  Intel Xeon W-2255 3.70GHz, 10 ядер, Windows Server 2022
-        Comp_4  Intel Xeon Silver 4314 2.40GHz, 2 CPU, 32 ядра, Windows Server 2022
+SortComparerProof.csproj     net8.0;net9.0;net10.0 (+net11.0 при SDK 11)
+SortComparerProof.slnx
+Program.cs                   точка входа и отчёты
+BenchmarkConfig.cs           четыре рантайма одним прогоном
+Subjects.cs                  все измеряемые методы
+all.bat                      весь прогон
+Comparers/                   компараторы и элемент без IComparable
+Benchmarks/                  три класса замеров
+Diagnostics/                 отчёты вне BenchmarkDotNet
+Results/
+    Comp_1  Intel Core i9-10900KF 3.70GHz, 10 ядер, Windows 10 22H2
+    Comp_2  AMD Ryzen 9 5950X 3.39GHz, 16 ядер, Windows 10 1809
+    Comp_3  Intel Xeon W-2255 3.70GHz, 10 ядер, Windows Server 2022
+    Comp_4  Intel Xeon Silver 4314 2.40GHz, 2 CPU, 32 ядра, Windows Server 2022
 ```
 
 В каждой папке машины:
