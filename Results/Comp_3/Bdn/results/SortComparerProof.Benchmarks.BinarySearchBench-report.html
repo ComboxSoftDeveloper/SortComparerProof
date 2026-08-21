@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>SortComparerProof.Benchmarks.BinarySearchBench-20260820-144337</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.20348.5139)
+Intel Xeon W-2255 CPU 3.70GHz, 1 CPU, 20 logical and 10 physical cores
+.NET SDK 11.0.100-preview.6.26359.118
+  [Host] : .NET 10.0.1 (10.0.1, 10.0.125.57005), X64 RyuJIT x86-64-v4
+  net100 : .NET 10.0.1 (10.0.1, 10.0.125.57005), X64 RyuJIT x86-64-v4
+  net110 : .NET 11.0.0 (11.0.0-preview.6.26359.118, 11.0.26.36018), X64 RyuJIT x86-64-v4
+  net80  : .NET 8.0.11 (8.0.11, 8.0.1124.51707), X64 RyuJIT x86-64-v4
+  net90  : .NET 9.0.4 (9.0.4, 9.0.425.16305), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method              </th><th>Job</th><th>Toolchain</th><th>Length</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>Search_Comparable</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>6.583 ns</td><td>0.1165 ns</td><td>0.1033 ns</td><td>1.00</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>5.582 ns</td><td>0.0966 ns</td><td>0.0856 ns</td><td>0.85</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>8.006 ns</td><td>0.0886 ns</td><td>0.0786 ns</td><td>1.22</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>8.276 ns</td><td>0.0524 ns</td><td>0.0437 ns</td><td>1.26</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>6.714 ns</td><td>0.0526 ns</td><td>0.0466 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>6.740 ns</td><td>0.0400 ns</td><td>0.0334 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>16.448 ns</td><td>0.3194 ns</td><td>0.2987 ns</td><td>2.45</td><td>0.05</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>17.765 ns</td><td>0.2107 ns</td><td>0.1868 ns</td><td>2.65</td><td>0.03</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>6.067 ns</td><td>0.0633 ns</td><td>0.0592 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>6.761 ns</td><td>0.0689 ns</td><td>0.0576 ns</td><td>1.11</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>9.345 ns</td><td>0.1416 ns</td><td>0.1182 ns</td><td>1.54</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>8.289 ns</td><td>0.1246 ns</td><td>0.1105 ns</td><td>1.37</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>8.304 ns</td><td>0.0885 ns</td><td>0.0784 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>7.151 ns</td><td>0.0591 ns</td><td>0.0524 ns</td><td>0.86</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>18.507 ns</td><td>0.2521 ns</td><td>0.2235 ns</td><td>2.23</td><td>0.03</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>16.258 ns</td><td>0.2185 ns</td><td>0.1825 ns</td><td>1.96</td><td>0.03</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>12.240 ns</td><td>0.1386 ns</td><td>0.1296 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>12.132 ns</td><td>0.2265 ns</td><td>0.2119 ns</td><td>0.99</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>13.888 ns</td><td>0.1616 ns</td><td>0.1433 ns</td><td>1.13</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>12.025 ns</td><td>0.1718 ns</td><td>0.1434 ns</td><td>0.98</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>8.078 ns</td><td>0.0721 ns</td><td>0.0602 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>8.221 ns</td><td>0.0976 ns</td><td>0.0815 ns</td><td>1.02</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>30.403 ns</td><td>0.3673 ns</td><td>0.3256 ns</td><td>3.76</td><td>0.05</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>29.335 ns</td><td>0.2705 ns</td><td>0.2398 ns</td><td>3.63</td><td>0.04</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>11.764 ns</td><td>0.1995 ns</td><td>0.1866 ns</td><td>1.00</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>11.982 ns</td><td>0.1042 ns</td><td>0.0870 ns</td><td>1.02</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>16.873 ns</td><td>0.1263 ns</td><td>0.1054 ns</td><td>1.43</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>9.998 ns</td><td>0.0864 ns</td><td>0.0766 ns</td><td>0.85</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>13.938 ns</td><td>0.1665 ns</td><td>0.1557 ns</td><td>1.00</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>13.923 ns</td><td>0.2896 ns</td><td>0.2567 ns</td><td>1.00</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>32.577 ns</td><td>0.6794 ns</td><td>1.6667 ns</td><td>2.34</td><td>0.12</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>27.598 ns</td><td>0.2020 ns</td><td>0.1577 ns</td><td>1.98</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>18.094 ns</td><td>0.1637 ns</td><td>0.1451 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>17.889 ns</td><td>0.0921 ns</td><td>0.0769 ns</td><td>0.99</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>19.847 ns</td><td>0.1515 ns</td><td>0.1265 ns</td><td>1.10</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_Comparable</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>16.492 ns</td><td>0.1142 ns</td><td>0.0954 ns</td><td>0.91</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>11.472 ns</td><td>0.0651 ns</td><td>0.0509 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>11.409 ns</td><td>0.1749 ns</td><td>0.1551 ns</td><td>0.99</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>43.119 ns</td><td>0.3161 ns</td><td>0.2802 ns</td><td>3.76</td><td>0.03</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_ClassComparer</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>42.063 ns</td><td>0.3497 ns</td><td>0.3100 ns</td><td>3.67</td><td>0.03</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>18.132 ns</td><td>0.3419 ns</td><td>0.3198 ns</td><td>1.00</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>17.363 ns</td><td>0.1269 ns</td><td>0.0991 ns</td><td>0.96</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>23.383 ns</td><td>0.1471 ns</td><td>0.1148 ns</td><td>1.29</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_StructComparer</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>13.366 ns</td><td>0.1826 ns</td><td>0.1619 ns</td><td>0.74</td><td>0.02</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>20.266 ns</td><td>0.2208 ns</td><td>0.1958 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>20.376 ns</td><td>0.2390 ns</td><td>0.2119 ns</td><td>1.01</td><td>0.01</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>43.348 ns</td><td>0.8092 ns</td><td>0.7174 ns</td><td>2.14</td><td>0.04</td><td>-</td><td>NA</td>
+</tr><tr><td>Search_BoxedStructComparer</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>38.363 ns</td><td>0.5985 ns</td><td>0.5598 ns</td><td>1.89</td><td>0.03</td><td>-</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>SortComparerProof.Benchmarks.SortIntBench-20260820-130842</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.17763.3165/1809/October2018Update/Redstone5)
+AMD Ryzen 9 5950X 3.39GHz, 1 CPU, 32 logical and 16 physical cores
+.NET SDK 11.0.100-preview.5.26302.115
+  [Host] : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
+  net100 : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
+  net110 : .NET 11.0.0 (11.0.0-preview.5.26302.115, 11.0.26.30315), X64 RyuJIT x86-64-v3
+  net80  : .NET 8.0.29 (8.0.29, 8.0.2926.32403), X64 RyuJIT x86-64-v3
+  net90  : .NET 9.0.18 (9.0.18, 9.0.1826.31522), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method            </th><th>Job</th><th>Toolchain</th><th>Length</th><th>Mean    </th><th>Error  </th><th>StdDev  </th><th>Median  </th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>Copy_Only</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>3.108 ns</td><td>0.0858 ns</td><td>0.2089 ns</td><td>3.079 ns</td><td>1.00</td><td>0.09</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>3.509 ns</td><td>0.2232 ns</td><td>0.6367 ns</td><td>3.268 ns</td><td>1.13</td><td>0.22</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>4.849 ns</td><td>0.2691 ns</td><td>0.7458 ns</td><td>4.590 ns</td><td>1.57</td><td>0.26</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>6.458 ns</td><td>0.5516 ns</td><td>1.6264 ns</td><td>6.614 ns</td><td>2.09</td><td>0.54</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>45.859 ns</td><td>1.4793 ns</td><td>4.2206 ns</td><td>44.734 ns</td><td>1.01</td><td>0.13</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>50.410 ns</td><td>1.2081 ns</td><td>3.4469 ns</td><td>49.891 ns</td><td>1.11</td><td>0.12</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>51.641 ns</td><td>1.0144 ns</td><td>1.4548 ns</td><td>51.373 ns</td><td>1.13</td><td>0.10</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>48.340 ns</td><td>0.9793 ns</td><td>1.9331 ns</td><td>48.182 ns</td><td>1.06</td><td>0.10</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>61.633 ns</td><td>1.7132 ns</td><td>4.9155 ns</td><td>60.186 ns</td><td>1.01</td><td>0.11</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>63.861 ns</td><td>1.6193 ns</td><td>4.7237 ns</td><td>62.379 ns</td><td>1.04</td><td>0.11</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>79.876 ns</td><td>1.9294 ns</td><td>5.5047 ns</td><td>79.422 ns</td><td>1.30</td><td>0.13</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>74.541 ns</td><td>2.3368 ns</td><td>6.7795 ns</td><td>73.833 ns</td><td>1.22</td><td>0.14</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>75.119 ns</td><td>1.7995 ns</td><td>5.1919 ns</td><td>75.725 ns</td><td>1.00</td><td>0.10</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>75.649 ns</td><td>2.2253 ns</td><td>6.4912 ns</td><td>73.811 ns</td><td>1.01</td><td>0.11</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>103.979 ns</td><td>2.1267 ns</td><td>6.1019 ns</td><td>103.426 ns</td><td>1.39</td><td>0.13</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>93.786 ns</td><td>1.9000 ns</td><td>5.1043 ns</td><td>93.618 ns</td><td>1.25</td><td>0.11</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>177.856 ns</td><td>4.1591 ns</td><td>12.1322 ns</td><td>175.766 ns</td><td>1.00</td><td>0.09</td><td>0.0052</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>48.479 ns</td><td>1.4425 ns</td><td>4.0922 ns</td><td>47.638 ns</td><td>0.27</td><td>0.03</td><td>-</td><td>-</td><td>0.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>218.419 ns</td><td>4.4128 ns</td><td>11.4694 ns</td><td>217.272 ns</td><td>1.23</td><td>0.10</td><td>0.0052</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>200.897 ns</td><td>4.6255 ns</td><td>13.2713 ns</td><td>196.739 ns</td><td>1.13</td><td>0.11</td><td>0.0052</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net100</td><td>.NET 10.0</td><td>16</td><td>185.566 ns</td><td>4.7102 ns</td><td>13.3621 ns</td><td>184.432 ns</td><td>1.00</td><td>0.10</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net110</td><td>.NET 11.0</td><td>16</td><td>172.878 ns</td><td>3.4665 ns</td><td>9.8340 ns</td><td>170.866 ns</td><td>0.94</td><td>0.08</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net80</td><td>.NET 8.0</td><td>16</td><td>206.782 ns</td><td>4.0643 ns</td><td>11.5297 ns</td><td>205.633 ns</td><td>1.12</td><td>0.10</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net90</td><td>.NET 9.0</td><td>16</td><td>186.330 ns</td><td>4.1288 ns</td><td>11.7128 ns</td><td>183.198 ns</td><td>1.01</td><td>0.09</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Copy_Only</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>13.209 ns</td><td>0.2893 ns</td><td>0.6876 ns</td><td>12.990 ns</td><td>1.00</td><td>0.07</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>13.525 ns</td><td>0.3907 ns</td><td>1.1210 ns</td><td>13.333 ns</td><td>1.03</td><td>0.10</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>17.458 ns</td><td>0.2934 ns</td><td>0.2450 ns</td><td>17.456 ns</td><td>1.33</td><td>0.07</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>14.227 ns</td><td>0.3355 ns</td><td>0.9409 ns</td><td>14.181 ns</td><td>1.08</td><td>0.09</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>1,398.050 ns</td><td>27.7804 ns</td><td>72.6965 ns</td><td>1,387.342 ns</td><td>1.00</td><td>0.07</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>1,451.494 ns</td><td>40.8153 ns</td><td>118.4126 ns</td><td>1,420.985 ns</td><td>1.04</td><td>0.10</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>1,243.945 ns</td><td>24.4907 ns</td><td>50.0279 ns</td><td>1,233.682 ns</td><td>0.89</td><td>0.06</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>1,292.332 ns</td><td>20.4961 ns</td><td>18.1692 ns</td><td>1,295.073 ns</td><td>0.93</td><td>0.05</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>2,095.778 ns</td><td>53.9758 ns</td><td>153.1205 ns</td><td>2,051.447 ns</td><td>1.00</td><td>0.10</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>1,969.259 ns</td><td>36.8027 ns</td><td>76.8210 ns</td><td>1,950.840 ns</td><td>0.94</td><td>0.07</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>2,337.128 ns</td><td>57.1966 ns</td><td>161.3240 ns</td><td>2,284.908 ns</td><td>1.12</td><td>0.11</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>2,269.238 ns</td><td>42.8720 ns</td><td>99.3625 ns</td><td>2,234.490 ns</td><td>1.09</td><td>0.09</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>2,052.117 ns</td><td>41.9297 ns</td><td>116.1869 ns</td><td>2,018.035 ns</td><td>1.00</td><td>0.08</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>1,803.190 ns</td><td>35.3478 ns</td><td>34.7162 ns</td><td>1,800.753 ns</td><td>0.88</td><td>0.05</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>2,389.730 ns</td><td>67.2077 ns</td><td>186.2323 ns</td><td>2,333.634 ns</td><td>1.17</td><td>0.11</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>2,268.219 ns</td><td>44.9617 ns</td><td>103.3069 ns</td><td>2,227.410 ns</td><td>1.11</td><td>0.08</td><td>0.0038</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>5,570.772 ns</td><td>110.7388 ns</td><td>306.8567 ns</td><td>5,502.422 ns</td><td>1.00</td><td>0.08</td><td>-</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>1,245.960 ns</td><td>24.7466 ns</td><td>66.0537 ns</td><td>1,230.169 ns</td><td>0.22</td><td>0.02</td><td>-</td><td>-</td><td>0.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>5,915.033 ns</td><td>117.1421 ns</td><td>266.7917 ns</td><td>5,869.100 ns</td><td>1.06</td><td>0.07</td><td>-</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>5,740.843 ns</td><td>113.7765 ns</td><td>139.7277 ns</td><td>5,733.127 ns</td><td>1.03</td><td>0.06</td><td>-</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net100</td><td>.NET 10.0</td><td>256</td><td>5,646.557 ns</td><td>125.1714 ns</td><td>361.1482 ns</td><td>5,568.124 ns</td><td>1.00</td><td>0.09</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net110</td><td>.NET 11.0</td><td>256</td><td>5,986.503 ns</td><td>133.9022 ns</td><td>384.1906 ns</td><td>5,843.932 ns</td><td>1.06</td><td>0.09</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net80</td><td>.NET 8.0</td><td>256</td><td>6,087.097 ns</td><td>113.8637 ns</td><td>297.9615 ns</td><td>6,011.434 ns</td><td>1.08</td><td>0.08</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net90</td><td>.NET 9.0</td><td>256</td><td>5,882.157 ns</td><td>115.6834 ns</td><td>285.9406 ns</td><td>5,840.091 ns</td><td>1.05</td><td>0.08</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Copy_Only</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>4,363.454 ns</td><td>84.8828 ns</td><td>118.9938 ns</td><td>4,329.409 ns</td><td>1.00</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>4,359.161 ns</td><td>71.8002 ns</td><td>82.6852 ns</td><td>4,346.746 ns</td><td>1.00</td><td>0.03</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>4,425.534 ns</td><td>86.4501 ns</td><td>137.1191 ns</td><td>4,420.094 ns</td><td>1.01</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Copy_Only</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>4,429.652 ns</td><td>88.0713 ns</td><td>151.9187 ns</td><td>4,370.881 ns</td><td>1.02</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>90,507.834 ns</td><td>1,794.4780 ns</td><td>4,882.0102 ns</td><td>90,293.390 ns</td><td>1.00</td><td>0.08</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>86,564.648 ns</td><td>1,731.2700 ns</td><td>4,148.0126 ns</td><td>85,942.303 ns</td><td>0.96</td><td>0.07</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>92,537.347 ns</td><td>1,505.8704 ns</td><td>1,334.9148 ns</td><td>92,554.181 ns</td><td>1.03</td><td>0.06</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_Default</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>91,490.782 ns</td><td>1,800.4814 ns</td><td>2,907.4421 ns</td><td>90,424.854 ns</td><td>1.01</td><td>0.06</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>128,807.265 ns</td><td>2,553.6150 ns</td><td>5,330.3459 ns</td><td>127,901.062 ns</td><td>1.00</td><td>0.06</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>126,035.096 ns</td><td>2,495.2624 ns</td><td>4,370.2512 ns</td><td>126,517.310 ns</td><td>0.98</td><td>0.05</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>139,328.539 ns</td><td>2,777.2303 ns</td><td>4,156.8279 ns</td><td>138,860.632 ns</td><td>1.08</td><td>0.05</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_CachedComparison</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>130,971.086 ns</td><td>2,574.6018 ns</td><td>4,509.2078 ns</td><td>129,741.772 ns</td><td>1.02</td><td>0.05</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>128,218.401 ns</td><td>2,521.2693 ns</td><td>3,999.0006 ns</td><td>127,455.518 ns</td><td>1.00</td><td>0.04</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>124,804.282 ns</td><td>2,494.6832 ns</td><td>2,872.8809 ns</td><td>124,471.381 ns</td><td>0.97</td><td>0.04</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>141,372.547 ns</td><td>2,783.6918 ns</td><td>4,726.9204 ns</td><td>141,111.621 ns</td><td>1.10</td><td>0.05</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_ClassComparer</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>137,823.656 ns</td><td>2,780.0419 ns</td><td>8,153.3821 ns</td><td>135,539.087 ns</td><td>1.08</td><td>0.07</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>183,999.031 ns</td><td>4,441.2411 ns</td><td>12,742.7542 ns</td><td>183,333.960 ns</td><td>1.00</td><td>0.10</td><td>-</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>80,921.569 ns</td><td>1,612.1783 ns</td><td>2,603.3676 ns</td><td>80,402.814 ns</td><td>0.44</td><td>0.03</td><td>-</td><td>-</td><td>0.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>207,304.462 ns</td><td>4,100.4532 ns</td><td>6,737.1627 ns</td><td>206,057.361 ns</td><td>1.13</td><td>0.08</td><td>-</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_StructComparer</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>218,483.914 ns</td><td>4,551.6903 ns</td><td>13,205.2800 ns</td><td>216,336.975 ns</td><td>1.19</td><td>0.11</td><td>-</td><td>88 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net100</td><td>.NET 10.0</td><td>4096</td><td>185,759.791 ns</td><td>3,581.5087 ns</td><td>9,743.7593 ns</td><td>185,589.050 ns</td><td>1.00</td><td>0.07</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net110</td><td>.NET 11.0</td><td>4096</td><td>195,993.481 ns</td><td>4,022.3027 ns</td><td>11,605.2639 ns</td><td>192,846.338 ns</td><td>1.06</td><td>0.08</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net80</td><td>.NET 8.0</td><td>4096</td><td>206,427.004 ns</td><td>4,013.2300 ns</td><td>3,557.6238 ns</td><td>207,146.301 ns</td><td>1.11</td><td>0.06</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr><tr><td>Sort_BoxedStructComparer</td><td>net90</td><td>.NET 9.0</td><td>4096</td><td>219,137.224 ns</td><td>4,203.0394 ns</td><td>9,137.0624 ns</td><td>218,697.119 ns</td><td>1.18</td><td>0.08</td><td>-</td><td>64 B</td><td>1.00</td>
+</tr></tbody></table>
+</body>
+</html>

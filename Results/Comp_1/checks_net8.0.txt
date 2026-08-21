@@ -1,0 +1,56 @@
+Runtime: 8.0.30
+
+Способ                                     Длина  Отсортирован   Совпал с эталоном
+Sort_Default                                  16            да                  да
+Sort_ComparerDefault                          16            да                  да
+Sort_CachedComparison                         16            да                  да
+Sort_InlineComparison                         16            да                  да
+Sort_ClassComparer                            16            да                  да
+Sort_UnsealedComparer                         16            да                  да
+Sort_StructComparer                           16            да                  да
+Sort_BoxedStructComparer                      16            да                  да
+ArraySort_ClassComparer                       16            да                  да
+ListSort_ClassComparer                        16            да                  да
+Item Sort_CachedComparison                    16            да                  да
+Item Sort_ClassComparer                       16            да                  да
+Item Sort_StructComparer                      16            да                  да
+Search_Comparable                             16            да                  да
+Search_ClassComparer                          16            да                  да
+Search_StructComparer                         16            да                  да
+Search_BoxedStructComparer                    16            да                  да
+Sort_Default                                 256            да                  да
+Sort_ComparerDefault                         256            да                  да
+Sort_CachedComparison                        256            да                  да
+Sort_InlineComparison                        256            да                  да
+Sort_ClassComparer                           256            да                  да
+Sort_UnsealedComparer                        256            да                  да
+Sort_StructComparer                          256            да                  да
+Sort_BoxedStructComparer                     256            да                  да
+ArraySort_ClassComparer                      256            да                  да
+ListSort_ClassComparer                       256            да                  да
+Item Sort_CachedComparison                   256            да                  да
+Item Sort_ClassComparer                      256            да                  да
+Item Sort_StructComparer                     256            да                  да
+Search_Comparable                            256            да                  да
+Search_ClassComparer                         256            да                  да
+Search_StructComparer                        256            да                  да
+Search_BoxedStructComparer                   256            да                  да
+Sort_Default                                4096            да                  да
+Sort_ComparerDefault                        4096            да                  да
+Sort_CachedComparison                       4096            да                  да
+Sort_InlineComparison                       4096            да                  да
+Sort_ClassComparer                          4096            да                  да
+Sort_UnsealedComparer                       4096            да                  да
+Sort_StructComparer                         4096            да                  да
+Sort_BoxedStructComparer                    4096            да                  да
+ArraySort_ClassComparer                     4096            да                  да
+ListSort_ClassComparer                      4096            да                  да
+Item Sort_CachedComparison                  4096            да                  да
+Item Sort_ClassComparer                     4096            да                  да
+Item Sort_StructComparer                    4096            да                  да
+Search_Comparable                           4096            да                  да
+Search_ClassComparer                        4096            да                  да
+Search_StructComparer                       4096            да                  да
+Search_BoxedStructComparer                  4096            да                  да
+
+Сверка прошла.

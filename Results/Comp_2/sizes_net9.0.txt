@@ -1,0 +1,10 @@
+Runtime: 9.0.18
+
+Что создаётся                                         Байт
+Делегат Comparison<int> от метода класса                64
+Делегат Comparison<int> от метода структуры             88
+Упаковка IntStructComparer                              24
+Делегат Comparison<Item> от метода класса               64
+Упаковка ItemStructComparer                             24
+
+Контрольная ссылка: True

@@ -1,0 +1,921 @@
+; Assembly listing for method SortComparerProof.Subjects:CopyInts(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+
+G_M000_IG01:
+       sub      rsp, 40
+       mov      rax, rcx
+ 
+G_M000_IG02:
+       mov      r8d, dword ptr [rax+0x08]
+       mov      rcx, rdx
+       mov      rdx, rax
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       nop      
+ 
+G_M000_IG03:
+       add      rsp, 40
+       ret      
+ 
+; Total bytes of code 29
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsDefault(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 3 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       cmp      esi, 1
+       jle      SHORT G_M000_IG04
+ 
+G_M000_IG03:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rdx, [rsp+0x28]
+       mov      rcx, 0xD1FFAB1E
+       mov      rcx, gword ptr [rcx]
+       xor      r8, r8
+       call     [System.Collections.Generic.GenericArraySortHelper`1[int]:Sort(System.Span`1[int],System.Collections.Generic.IComparer`1[int]):this]
+ 
+G_M000_IG04:
+       nop      
+ 
+G_M000_IG05:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+; Total bytes of code 87
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByComparerDefault(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 3 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       test     byte  ptr [(reloc)], 1
+       je       SHORT G_M000_IG07
+ 
+G_M000_IG03:
+       mov      rdx, 0xD1FFAB1E
+       mov      r8, gword ptr [rdx]
+       cmp      esi, 1
+       jle      SHORT G_M000_IG05
+ 
+G_M000_IG04:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rdx, [rsp+0x28]
+       mov      rcx, 0xD1FFAB1E
+       mov      rcx, gword ptr [rcx]
+       call     [System.Collections.Generic.GenericArraySortHelper`1[int]:Sort(System.Span`1[int],System.Collections.Generic.IComparer`1[int]):this]
+ 
+G_M000_IG05:
+       nop      
+ 
+G_M000_IG06:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+G_M000_IG07:
+       mov      rcx, 0xD1FFAB1E
+       call     CORINFO_HELP_GET_GCSTATIC_BASE
+       jmp      SHORT G_M000_IG03
+ 
+; Total bytes of code 123
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByCachedComparison(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 2 inlinees with PGO data; 1 single block inlinees; 0 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       test     byte  ptr [(reloc)], 1
+       je       SHORT G_M000_IG07
+ 
+G_M000_IG03:
+       mov      rcx, 0xD1FFAB1E
+       mov      rdx, gword ptr [rcx]
+       test     rdx, rdx
+       je       SHORT G_M000_IG08
+       cmp      esi, 1
+       jle      SHORT G_M000_IG05
+ 
+G_M000_IG04:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rcx, [rsp+0x28]
+       call     [System.Collections.Generic.ArraySortHelper`1[int]:Sort(System.Span`1[int],System.Comparison`1[int])]
+ 
+G_M000_IG05:
+       nop      
+ 
+G_M000_IG06:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+G_M000_IG07:
+       mov      rcx, 0xD1FFAB1E
+       call     CORINFO_HELP_GET_GCSTATIC_BASE
+       jmp      SHORT G_M000_IG03
+ 
+G_M000_IG08:
+       mov      ecx, 29
+       call     [System.ThrowHelper:ThrowArgumentNullException(int)]
+       int3     
+ 
+; Total bytes of code 127
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByInlineComparison(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 3 inlinees with PGO data; 1 single block inlinees; 0 inlinees without PGO data
+
+G_M000_IG01:
+       push     rdi
+       push     rsi
+       push     rbx
+       sub      rsp, 48
+       xor      eax, eax
+       mov      qword ptr [rsp+0x20], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       mov      rcx, 0xD1FFAB1E
+       mov      rdx, gword ptr [rcx]
+       test     rdx, rdx
+       jne      SHORT G_M000_IG04
+ 
+G_M000_IG03:
+       mov      rcx, 0xD1FFAB1E
+       call     CORINFO_HELP_NEWSFAST
+       mov      rdi, rax
+       mov      rcx, 0xD1FFAB1E
+       mov      rdx, gword ptr [rcx]
+       lea      rcx, bword ptr [rdi+0x08]
+       call     CORINFO_HELP_ASSIGN_REF
+       mov      rcx, 0xD1FFAB1E
+       mov      qword ptr [rdi+0x18], rcx
+       mov      rcx, 0xD1FFAB1E
+       mov      rdx, rdi
+       call     CORINFO_HELP_ASSIGN_REF
+       mov      rdx, rdi
+ 
+G_M000_IG04:
+       cmp      esi, 1
+       jle      SHORT G_M000_IG06
+ 
+G_M000_IG05:
+       mov      bword ptr [rsp+0x20], rbx
+       mov      dword ptr [rsp+0x28], esi
+       lea      rcx, [rsp+0x20]
+       call     [System.Collections.Generic.ArraySortHelper`1[int]:Sort(System.Span`1[int],System.Comparison`1[int])]
+ 
+G_M000_IG06:
+       nop      
+ 
+G_M000_IG07:
+       add      rsp, 48
+       pop      rbx
+       pop      rsi
+       pop      rdi
+       ret      
+ 
+; Total bytes of code 166
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByClassComparer(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 2 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       test     byte  ptr [(reloc)], 1
+       je       SHORT G_M000_IG07
+ 
+G_M000_IG03:
+       mov      rdx, 0xD1FFAB1E
+       mov      r8, gword ptr [rdx]
+       cmp      esi, 1
+       jle      SHORT G_M000_IG05
+ 
+G_M000_IG04:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rdx, [rsp+0x28]
+       mov      rcx, 0xD1FFAB1E
+       mov      rcx, gword ptr [rcx]
+       call     [System.Collections.Generic.GenericArraySortHelper`1[int]:Sort(System.Span`1[int],System.Collections.Generic.IComparer`1[int]):this]
+ 
+G_M000_IG05:
+       nop      
+ 
+G_M000_IG06:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+G_M000_IG07:
+       mov      rcx, 0xD1FFAB1E
+       call     CORINFO_HELP_GET_GCSTATIC_BASE
+       jmp      SHORT G_M000_IG03
+ 
+; Total bytes of code 123
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByUnsealedComparer(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 2 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       test     byte  ptr [(reloc)], 1
+       je       SHORT G_M000_IG07
+ 
+G_M000_IG03:
+       mov      rdx, 0xD1FFAB1E
+       mov      r8, gword ptr [rdx]
+       cmp      esi, 1
+       jle      SHORT G_M000_IG05
+ 
+G_M000_IG04:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rdx, [rsp+0x28]
+       mov      rcx, 0xD1FFAB1E
+       mov      rcx, gword ptr [rcx]
+       call     [System.Collections.Generic.GenericArraySortHelper`1[int]:Sort(System.Span`1[int],System.Collections.Generic.IComparer`1[int]):this]
+ 
+G_M000_IG05:
+       nop      
+ 
+G_M000_IG06:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+G_M000_IG07:
+       mov      rcx, 0xD1FFAB1E
+       call     CORINFO_HELP_GET_GCSTATIC_BASE
+       jmp      SHORT G_M000_IG03
+ 
+; Total bytes of code 123
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByStructComparer(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 1 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      qword ptr [rsp+0x30], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       cmp      esi, 1
+       jle      SHORT G_M000_IG04
+ 
+G_M000_IG03:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rcx, [rsp+0x28]
+       xor      edx, edx
+       call     [System.Collections.Generic.ArraySortHelperForTComparer`2[int,SortComparerProof.Comparers.IntStructComparer]:Sort(System.Span`1[int],SortComparerProof.Comparers.IntStructComparer)]
+ 
+G_M000_IG04:
+       nop      
+ 
+G_M000_IG05:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+; Total bytes of code 78
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByBoxedStructComparer(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 2 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       cmp      esi, 1
+       jle      SHORT G_M000_IG04
+ 
+G_M000_IG03:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rdx, [rsp+0x28]
+       mov      rcx, 0xD1FFAB1E
+       mov      rcx, gword ptr [rcx]
+       mov      r8, 0xD1FFAB1E
+       mov      r8, gword ptr [r8]
+       call     [System.Collections.Generic.GenericArraySortHelper`1[int]:Sort(System.Span`1[int],System.Collections.Generic.IComparer`1[int]):this]
+ 
+G_M000_IG04:
+       nop      
+ 
+G_M000_IG05:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+; Total bytes of code 97
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByArraySort(int[],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 0 inlinees with PGO data; 0 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 40
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       mov      r8d, esi
+       mov      r9, 0xD1FFAB1E
+       mov      r9, gword ptr [r9]
+       mov      rcx, rbx
+       xor      edx, edx
+       call     [System.Array:Sort[int](int[],int,int,System.Collections.Generic.IComparer`1[int])]
+       nop      
+ 
+G_M000_IG03:
+       add      rsp, 40
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+; Total bytes of code 62
+
+; Assembly listing for method SortComparerProof.Subjects:SortIntsByListSort(System.Collections.Generic.List`1[int],int[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; fully interruptible
+; No PGO data
+; 0 inlinees with PGO data; 2 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rbx
+       sub      rsp, 32
+ 
+G_M000_IG02:
+       xor      r8d, r8d
+       mov      r9d, dword ptr [rdx+0x08]
+       test     r9d, r9d
+       jle      SHORT G_M000_IG05
+ 
+G_M000_IG03:
+       mov      eax, dword ptr [rcx+0x10]
+       align    [0 bytes for IG04]
+ 
+G_M000_IG04:
+       mov      r10d, r8d
+       mov      r11d, dword ptr [rdx+4*r10+0x10]
+       cmp      r8d, eax
+       jae      SHORT G_M000_IG07
+       mov      rbx, gword ptr [rcx+0x08]
+       cmp      r8d, dword ptr [rbx+0x08]
+       jae      SHORT G_M000_IG08
+       mov      dword ptr [rbx+4*r10+0x10], r11d
+       inc      dword ptr [rcx+0x14]
+       inc      r8d
+       cmp      r9d, r8d
+       jg       SHORT G_M000_IG04
+ 
+G_M000_IG05:
+       mov      eax, dword ptr [rcx+0x10]
+       mov      r8d, eax
+       mov      r9, 0xD1FFAB1E
+       mov      r9, gword ptr [r9]
+       xor      edx, edx
+       call     [System.Collections.Generic.List`1[int]:Sort(int,int,System.Collections.Generic.IComparer`1[int]):this]
+       nop      
+ 
+G_M000_IG06:
+       add      rsp, 32
+       pop      rbx
+       ret      
+ 
+G_M000_IG07:
+       call     [System.ThrowHelper:ThrowArgumentOutOfRange_IndexMustBeLessException()]
+       int3     
+ 
+G_M000_IG08:
+       call     CORINFO_HELP_RNGCHKFAIL
+       int3     
+ 
+; Total bytes of code 106
+
+; Assembly listing for method SortComparerProof.Subjects:CopyItems(SortComparerProof.Comparers.Item[],SortComparerProof.Comparers.Item[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+
+G_M000_IG01:
+       sub      rsp, 40
+       mov      rax, rcx
+ 
+G_M000_IG02:
+       mov      r8d, dword ptr [rax+0x08]
+       mov      rcx, rdx
+       mov      rdx, rax
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       nop      
+ 
+G_M000_IG03:
+       add      rsp, 40
+       ret      
+ 
+; Total bytes of code 29
+
+; Assembly listing for method SortComparerProof.Subjects:SortItemsByCachedComparison(SortComparerProof.Comparers.Item[],SortComparerProof.Comparers.Item[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 2 inlinees with PGO data; 1 single block inlinees; 0 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       mov      rdx, 0xD1FFAB1E
+       mov      r8, gword ptr [rdx]
+       cmp      esi, 1
+       jg       SHORT G_M000_IG04
+ 
+G_M000_IG03:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+G_M000_IG04:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rdx, [rsp+0x28]
+       mov      rcx, 0xD1FFAB1E
+       call     [System.Collections.Generic.ArraySortHelper`1[System.__Canon]:Sort(System.Span`1[System.__Canon],System.Comparison`1[System.__Canon])]
+       jmp      SHORT G_M000_IG03
+ 
+; Total bytes of code 95
+
+; Assembly listing for method SortComparerProof.Subjects:SortItemsByClassComparer(SortComparerProof.Comparers.Item[],SortComparerProof.Comparers.Item[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 2 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rdi
+       push     rsi
+       push     rbx
+       sub      rsp, 48
+       xor      eax, eax
+       mov      qword ptr [rsp+0x20], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       test     byte  ptr [(reloc)], 1
+       je       SHORT G_M000_IG08
+ 
+G_M000_IG03:
+       mov      rcx, 0xD1FFAB1E
+       mov      rdi, gword ptr [rcx]
+       cmp      esi, 1
+       jle      SHORT G_M000_IG06
+ 
+G_M000_IG04:
+       test     byte  ptr [(reloc)], 1
+       je       SHORT G_M000_IG09
+ 
+G_M000_IG05:
+       mov      rcx, 0xD1FFAB1E
+       mov      rcx, gword ptr [rcx]
+       mov      bword ptr [rsp+0x20], rbx
+       mov      dword ptr [rsp+0x28], esi
+       lea      rdx, [rsp+0x20]
+       mov      r8, rdi
+       mov      r11, 0xD1FFAB1E
+       call     [r11]System.Collections.Generic.IArraySortHelper`1[System.__Canon]:Sort(System.Span`1[System.__Canon],System.Collections.Generic.IComparer`1[System.__Canon]):this
+ 
+G_M000_IG06:
+       nop      
+ 
+G_M000_IG07:
+       add      rsp, 48
+       pop      rbx
+       pop      rsi
+       pop      rdi
+       ret      
+ 
+G_M000_IG08:
+       mov      rcx, 0xD1FFAB1E
+       call     CORINFO_HELP_GET_GCSTATIC_BASE
+       jmp      SHORT G_M000_IG03
+ 
+G_M000_IG09:
+       mov      rcx, 0xD1FFAB1E
+       call     CORINFO_HELP_GET_GCSTATIC_BASE
+       jmp      SHORT G_M000_IG05
+ 
+; Total bytes of code 161
+
+; Assembly listing for method SortComparerProof.Subjects:SortItemsByStructComparer(SortComparerProof.Comparers.Item[],SortComparerProof.Comparers.Item[]) (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 1 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       push     rsi
+       push     rbx
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+       mov      qword ptr [rsp+0x30], rax
+       mov      rbx, rcx
+ 
+G_M000_IG02:
+       mov      esi, dword ptr [rbx+0x08]
+       mov      r8d, esi
+       mov      rcx, rdx
+       mov      rdx, rbx
+       call     [System.Array:Copy(System.Array,System.Array,int)]
+       add      rbx, 16
+       cmp      esi, 1
+       jle      SHORT G_M000_IG04
+ 
+G_M000_IG03:
+       mov      bword ptr [rsp+0x28], rbx
+       mov      dword ptr [rsp+0x30], esi
+       lea      rdx, [rsp+0x28]
+       xor      r8d, r8d
+       mov      rcx, 0xD1FFAB1E
+       call     [System.Collections.Generic.ArraySortHelperForTComparer`2[System.__Canon,SortComparerProof.Comparers.ItemStructComparer]:Sort(System.Span`1[System.__Canon],SortComparerProof.Comparers.ItemStructComparer)]
+ 
+G_M000_IG04:
+       nop      
+ 
+G_M000_IG05:
+       add      rsp, 56
+       pop      rbx
+       pop      rsi
+       ret      
+ 
+; Total bytes of code 89
+
+; Assembly listing for method SortComparerProof.Subjects:SearchByComparable(int[],int):int (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 5 single block inlinees; 1 inlinees without PGO data
+
+G_M000_IG01:
+       sub      rsp, 40
+       mov      r8d, edx
+ 
+G_M000_IG02:
+       test     rcx, rcx
+       je       SHORT G_M000_IG06
+ 
+G_M000_IG03:
+       lea      rdx, bword ptr [rcx+0x10]
+       mov      eax, dword ptr [rcx+0x08]
+ 
+G_M000_IG04:
+       mov      rcx, rdx
+       mov      edx, eax
+       call     [System.SpanHelpers:BinarySearch[int,int](byref,int,int):int]
+       nop      
+ 
+G_M000_IG05:
+       add      rsp, 40
+       ret      
+ 
+G_M000_IG06:
+       xor      rdx, rdx
+       xor      eax, eax
+       jmp      SHORT G_M000_IG04
+ 
+; Total bytes of code 42
+
+; Assembly listing for method SortComparerProof.Subjects:SearchByClassComparer(int[],int):int (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 6 single block inlinees; 2 inlinees without PGO data
+
+G_M000_IG01:
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+ 
+G_M000_IG02:
+       test     rcx, rcx
+       je       SHORT G_M000_IG06
+ 
+G_M000_IG03:
+       lea      r8, bword ptr [rcx+0x10]
+       mov      ecx, dword ptr [rcx+0x08]
+ 
+G_M000_IG04:
+       mov      r9, 0xD1FFAB1E
+       mov      r9, gword ptr [r9]
+       mov      gword ptr [rsp+0x28], r9
+       mov      dword ptr [rsp+0x30], edx
+       lea      r9, [rsp+0x28]
+       mov      rdx, r8
+       mov      r8d, ecx
+       mov      rcx, 0xD1FFAB1E
+       call     [System.SpanHelpers:BinarySearch[int,System.SpanHelpers+ComparerComparable`2[int,System.__Canon]](byref,int,System.SpanHelpers+ComparerComparable`2[int,System.__Canon]):int]
+       nop      
+ 
+G_M000_IG05:
+       add      rsp, 56
+       ret      
+ 
+G_M000_IG06:
+       xor      r8, r8
+       xor      ecx, ecx
+       jmp      SHORT G_M000_IG04
+ 
+; Total bytes of code 85
+
+; Assembly listing for method SortComparerProof.Subjects:SearchByStructComparer(int[],int):int (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 6 single block inlinees; 2 inlinees without PGO data
+
+G_M000_IG01:
+       sub      rsp, 40
+ 
+G_M000_IG02:
+       test     rcx, rcx
+       je       SHORT G_M000_IG06
+ 
+G_M000_IG03:
+       lea      rax, bword ptr [rcx+0x10]
+       mov      ecx, dword ptr [rcx+0x08]
+ 
+G_M000_IG04:
+       mov      byte  ptr [rsp+0x24], 0
+       mov      dword ptr [rsp+0x20], edx
+       mov      r8, qword ptr [rsp+0x20]
+       mov      edx, ecx
+       mov      rcx, rax
+       call     [System.SpanHelpers:BinarySearch[int,System.SpanHelpers+ComparerComparable`2[int,SortComparerProof.Comparers.IntStructComparer]](byref,int,System.SpanHelpers+ComparerComparable`2[int,SortComparerProof.Comparers.IntStructComparer]):int]
+       nop      
+ 
+G_M000_IG05:
+       add      rsp, 40
+       ret      
+ 
+G_M000_IG06:
+       xor      rax, rax
+       xor      ecx, ecx
+       jmp      SHORT G_M000_IG04
+ 
+; Total bytes of code 53
+
+; Assembly listing for method SortComparerProof.Subjects:SearchByBoxedStructComparer(int[],int):int (FullOpts)
+; Emitting BLENDED_CODE for x64 + VEX on Windows
+; FullOpts code
+; optimized code
+; rsp based frame
+; partially interruptible
+; No PGO data
+; 1 inlinees with PGO data; 6 single block inlinees; 2 inlinees without PGO data
+
+G_M000_IG01:
+       sub      rsp, 56
+       xor      eax, eax
+       mov      qword ptr [rsp+0x28], rax
+ 
+G_M000_IG02:
+       test     rcx, rcx
+       je       SHORT G_M000_IG06
+ 
+G_M000_IG03:
+       lea      r8, bword ptr [rcx+0x10]
+       mov      ecx, dword ptr [rcx+0x08]
+ 
+G_M000_IG04:
+       mov      r9, 0xD1FFAB1E
+       mov      r9, gword ptr [r9]
+       mov      gword ptr [rsp+0x28], r9
+       mov      dword ptr [rsp+0x30], edx
+       lea      r9, [rsp+0x28]
+       mov      rdx, r8
+       mov      r8d, ecx
+       mov      rcx, 0xD1FFAB1E
+       call     [System.SpanHelpers:BinarySearch[int,System.SpanHelpers+ComparerComparable`2[int,System.__Canon]](byref,int,System.SpanHelpers+ComparerComparable`2[int,System.__Canon]):int]
+       nop      
+ 
+G_M000_IG05:
+       add      rsp, 56
+       ret      
+ 
+G_M000_IG06:
+       xor      r8, r8
+       xor      ecx, ecx
+       jmp      SHORT G_M000_IG04
+ 
+; Total bytes of code 85
+
+Runtime: 11.0.0
+Проверка порядка: True True

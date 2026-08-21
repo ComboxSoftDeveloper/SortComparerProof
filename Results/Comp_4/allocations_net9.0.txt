@@ -1,0 +1,21 @@
+Runtime: 9.0.5
+
+Способ                                          16       256      4096   байт на вызов
+Copy_Only                                        0         0         0
+Sort_Default                                     0         0         0
+Sort_ComparerDefault                             0         0         0
+Sort_CachedComparison                            0         0         0
+Sort_InlineComparison                            0         0         0
+Sort_ClassComparer                              64        64        64
+Sort_UnsealedComparer                           64        64        64
+Sort_StructComparer                             88        88        88
+Sort_BoxedStructComparer                        64        64        64
+ArraySort_ClassComparer                         64        64        64
+ListSort_ClassComparer                          64        64        64
+Item Sort_CachedComparison                       0         0         0
+Item Sort_ClassComparer                         64        64        64
+Item Sort_StructComparer                        88        88        88
+Search_Comparable                                0         0         0
+Search_ClassComparer                             0         0         0
+Search_StructComparer                            0         0         0
+Search_BoxedStructComparer                       0         0         0

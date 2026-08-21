@@ -1,0 +1,23 @@
+Runtime: 11.0.0
+Серверный сборщик: False
+
+Способ                                              16           256          4096   наносекунд, лучший из 3
+Copy_Only                                    31,5 (7%)     36,8 (2%)    293,2 (5%)
+Sort_Default                                90,1 (23%)  1816,7 (20%) 166982,2 (4%)
+Sort_ComparerDefault                        82,5 (16%)   1799,1 (2%) 166949,5 (2%)
+Sort_CachedComparison                      94,5 (165%)  2597,4 (53%) 201207,9 (1%)
+Sort_InlineComparison                      284,6 (21%)   8775,2 (0%) 334082,5 (3%)
+Sort_ClassComparer                         277,8 (36%)   7978,9 (2%) 328073,5 (3%)
+Sort_UnsealedComparer                      279,3 (32%)   7980,3 (0%) 328210,0 (1%)
+Sort_StructComparer                        78,0 (261%) 1767,4 (142%) 170804,0 (2%)
+Sort_BoxedStructComparer                    369,8 (1%)  11081,4 (1%) 406123,4 (0%)
+ArraySort_ClassComparer                     278,6 (2%)   7995,2 (2%) 332797,7 (4%)
+Item Sort_CachedComparison                240,4 (202%)  6498,3 (25%) 336427,6 (1%)
+Item Sort_ClassComparer                    525,9 (42%) 12743,3 (22%) 445810,2 (4%)
+Item Sort_StructComparer                  209,8 (207%)  5144,6 (73%) 276312,5 (1%)
+Search_Comparable                           31,3 (61%)     33,0 (0%)     36,7 (1%)
+Search_ClassComparer                       31,7 (137%)     34,4 (1%)     38,1 (1%)
+Search_StructComparer                      31,1 (131%)     33,2 (3%)     37,3 (2%)
+Search_BoxedStructComparer                  38,5 (17%)     54,6 (2%)     73,9 (0%)
+
+В скобках - насколько худший проход отличается от лучшего.
